@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Databricks
+.databricks/
+*.dbc
+*.ipynb_checkpoints/
+
+# Local data outputs (regenerable from notebooks)
+data/output/
+results/*.csv
+*.parquet
+*.delta
+
+# Secrets and local config
+.env
+*.local.json
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

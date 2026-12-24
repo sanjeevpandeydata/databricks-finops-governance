@@ -1,0 +1,44 @@
+[
+    {
+        "condition": "idle_min_per_day > 240 (more than 4 idle hours per day; threshold is a design choice to tune)",
+        "estimated_waste_method": "Estimated monthly waste = (idle_min_per_day / 1440) * dbu_per_day * 30. Estimate to verify against actual idle billing on your workspace.",
+        "resource_type": "CLUSTER",
+        "rule_name": "IDLE_CLUSTER",
+        "severity": "HIGH"
+    },
+    {
+        "condition": "auto_termination_min IS NULL AND idle_min_per_day > 120 (no auto-termination setting and meaningful idle time; a busy 24/7 streaming cluster with low idle time is not flagged)",
+        "estimated_waste_method": "Estimated monthly waste = (idle_min_per_day / 1440) * dbu_per_day * 30. Estimate to verify. May overlap with IDLE_CLUSTER on the same cluster; do not sum overlapping findings.",
+        "resource_type": "CLUSTER",
+        "rule_name": "NO_AUTO_TERMINATION",
+        "severity": "HIGH"
+    },
+    {
+        "condition": "compute_type = 'ALL_PURPOSE' for a recurring scheduled job (job compute is the intended home for scheduled workloads)",
+        "estimated_waste_method": "Estimated monthly waste = 35% of the job's monthly DBU, as a planning assumption for the all-purpose premium. Estimate to verify against your contracted DBU rates for job vs all-purpose compute.",
+        "resource_type": "JOB",
+        "rule_name": "ALL_PURPOSE_FOR_SCHEDULED_JOB",
+        "severity": "HIGH"
+    },
+    {
+        "condition": "worker_count >= 16 AND duration_min < 20 AND shuffle_read_gb + shuffle_write_gb < 10 (many workers, short runtime, little data moved; thresholds are design choices to tune)",
+        "estimated_waste_method": "Estimated monthly waste = monthly job DBU * (1 - 6 / worker_count), assuming a right-size target of 6 workers. Estimate to verify by re-running right-sized and comparing DBU per run.",
+        "resource_type": "JOB",
+        "rule_name": "OVERSIZED_CLUSTER",
+        "severity": "MEDIUM"
+    },
+    {
+        "condition": "photon_enabled = false AND duration_min > 30 (long-running job without Photon; SQL-heavy workloads are the usual candidates)",
+        "estimated_waste_method": "Estimated monthly waste = 10% to 30% of the job's monthly DBU, reported at the 20% midpoint. Estimate to verify by enabling Photon for one week and comparing DBU per run.",
+        "resource_type": "JOB",
+        "rule_name": "PHOTON_DISABLED",
+        "severity": "MEDIUM"
+    },
+    {
+        "condition": "is_single_user = true AND uptime_hours_per_day >= 23 (a personal cluster that never terminates)",
+        "estimated_waste_method": "Estimated monthly waste = (idle_min_per_day / 1440) * dbu_per_day * 30. Estimate to verify. May overlap with IDLE_CLUSTER and NO_AUTO_TERMINATION; do not sum overlapping findings.",
+        "resource_type": "CLUSTER",
+        "rule_name": "SINGLE_USER_24X7",
+        "severity": "MEDIUM"
+    }
+]

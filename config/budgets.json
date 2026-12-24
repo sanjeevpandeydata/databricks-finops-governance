@@ -1,0 +1,22 @@
+{
+    "budgets": [
+        {
+            "budget_dbu_monthly": 10000,
+            "team": "data-platform"
+        },
+        {
+            "budget_dbu_monthly": 5000,
+            "team": "analytics"
+        },
+        {
+            "budget_dbu_monthly": 3500,
+            "team": "ml"
+        },
+        {
+            "budget_dbu_monthly": 6000,
+            "team": "marketing"
+        }
+    ],
+    "dbu_price_note": "Assumption to replace: real Databricks pricing varies by tier, region, compute type, and commitment. Replace with your contracted rate before using any estimated cost figure. Estimated cost is not a bill.",
+    "dbu_price_usd": 0.55
+}

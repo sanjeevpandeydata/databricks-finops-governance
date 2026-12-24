@@ -1,0 +1,21 @@
+run_id,job_id,job_name,team,cluster_id,compute_type,node_type,worker_count,photon_enabled,start_ts,end_ts,duration_min,dbu_consumed,shuffle_read_gb,shuffle_write_gb,spill_gb,gc_time_pct,max_task_duration_min,median_task_duration_min,status
+run-0001,job-001,gold_daily_sales,data-platform,etl-job-cluster,JOB,Standard_DS3_v2,4,true,2026-11-01 02:00:00,2026-11-01 02:25:00,25.0,18.0,40.0,35.0,0.0,3.0,4.2,3.8,SUCCESS
+run-0002,job-001,gold_daily_sales,data-platform,etl-job-cluster,JOB,Standard_DS3_v2,4,true,2026-11-02 02:00:00,2026-11-02 02:24:00,24.0,17.4,39.0,34.0,0.0,3.1,4.0,3.7,SUCCESS
+run-0003,job-001,gold_daily_sales,data-platform,etl-job-cluster,JOB,Standard_DS3_v2,4,true,2026-11-03 02:00:00,2026-11-03 02:26:00,26.0,18.6,41.0,36.0,0.0,2.9,4.4,3.9,SUCCESS
+run-0004,job-002,nightly_customer_360,data-platform,shared-analytics-cluster,ALL_PURPOSE,Standard_DS4_v2,8,true,2026-11-01 01:00:00,2026-11-01 02:10:00,70.0,85.0,220.0,180.0,0.0,5.0,12.0,9.0,SUCCESS
+run-0005,job-002,nightly_customer_360,data-platform,shared-analytics-cluster,ALL_PURPOSE,Standard_DS4_v2,8,true,2026-11-02 01:00:00,2026-11-02 02:12:00,72.0,87.0,225.0,184.0,0.0,5.2,12.4,9.2,SUCCESS
+run-0006,job-003,orders_aggregation,analytics,analytics-job-cluster,JOB,Standard_DS4_v2,8,true,2026-11-01 03:00:00,2026-11-01 04:35:00,95.0,110.0,300.0,260.0,12.0,8.0,68.0,6.0,SUCCESS
+run-0007,job-003,orders_aggregation,analytics,analytics-job-cluster,JOB,Standard_DS4_v2,8,true,2026-11-02 03:00:00,2026-11-02 04:41:00,101.0,116.0,310.0,268.0,14.0,8.4,72.0,6.3,SUCCESS
+run-0008,job-004,clickstream_join,data-platform,etl-job-cluster,JOB,Standard_E8s_v3,12,true,2026-11-01 04:00:00,2026-11-01 05:20:00,80.0,140.0,900.0,850.0,45.0,12.0,20.0,15.0,SUCCESS
+run-0009,job-004,clickstream_join,data-platform,etl-job-cluster,JOB,Standard_E8s_v3,12,true,2026-11-02 04:00:00,2026-11-02 05:26:00,86.0,149.0,930.0,880.0,48.0,12.6,21.0,15.6,SUCCESS
+run-0010,job-005,ad_hoc_reporting_sql,marketing,reporting-cluster,JOB,Standard_DS4_v2,6,false,2026-11-01 09:00:00,2026-11-01 09:55:00,55.0,60.0,150.0,90.0,0.0,6.0,14.0,10.0,SUCCESS
+run-0011,job-005,ad_hoc_reporting_sql,marketing,reporting-cluster,JOB,Standard_DS4_v2,6,false,2026-11-01 13:00:00,2026-11-01 13:52:00,52.0,57.0,145.0,88.0,0.0,5.8,13.5,9.8,SUCCESS
+run-0012,job-005,ad_hoc_reporting_sql,marketing,reporting-cluster,JOB,Standard_DS4_v2,6,false,2026-11-01 17:00:00,2026-11-01 17:58:00,58.0,63.0,155.0,93.0,0.0,6.2,14.6,10.3,SUCCESS
+run-0013,job-006,ml_feature_build,ml,ml-training-large,JOB,Standard_E8s_v3,24,true,2026-11-01 06:00:00,2026-11-01 06:12:00,12.0,95.0,3.0,2.0,0.0,2.0,2.5,2.0,SUCCESS
+run-0014,job-006,ml_feature_build,ml,ml-training-large,JOB,Standard_E8s_v3,24,true,2026-11-02 06:00:00,2026-11-02 06:11:00,11.0,88.0,3.1,2.0,0.0,2.1,2.4,1.9,SUCCESS
+run-0015,job-007,campaign_attribution,marketing,marketing-job-cluster,JOB,Standard_DS3_v2,6,true,2026-11-01 05:00:00,2026-11-01 05:40:00,40.0,45.0,120.0,80.0,0.0,4.0,9.0,7.5,SUCCESS
+run-0016,job-007,campaign_attribution,marketing,marketing-job-cluster,JOB,Standard_DS3_v2,6,true,2026-11-25 05:00:00,2026-11-25 06:40:00,100.0,144.0,380.0,260.0,6.0,7.0,22.0,16.0,SUCCESS
+run-0017,job-007,campaign_attribution,marketing,marketing-job-cluster,JOB,Standard_DS3_v2,6,true,2026-11-26 05:00:00,2026-11-26 06:44:00,104.0,149.0,395.0,270.0,7.0,7.3,23.0,16.5,SUCCESS
+run-0018,job-008,inventory_snapshot,analytics,analytics-job-cluster,JOB,Standard_DS3_v2,4,true,2026-11-01 07:00:00,2026-11-01 07:30:00,30.0,22.0,60.0,55.0,0.0,4.0,6.0,5.0,SUCCESS
+run-0019,job-008,inventory_snapshot,analytics,analytics-job-cluster,JOB,Standard_DS3_v2,4,true,2026-11-02 07:00:00,2026-11-02 07:29:00,29.0,21.5,58.0,53.0,0.0,3.9,5.8,4.9,SUCCESS
+run-0020,job-001,gold_daily_sales,data-platform,etl-job-cluster,JOB,Standard_DS3_v2,4,true,2026-11-30 02:00:00,2026-11-30 02:25:00,25.0,18.2,40.5,35.4,0.0,3.0,4.3,3.8,SUCCESS

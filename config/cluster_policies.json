@@ -1,0 +1,61 @@
+{
+    "note": "Cluster policy definitions in the Databricks cluster-policy JSON shape. These are definitions to review and apply in a workspace after staging (see docs/runbook.md); nothing in this repo applies them.",
+    "policies": [
+        {
+            "definition": {
+                "autotermination_minutes": {
+                    "type": "fixed",
+                    "value": 30
+                }
+            },
+            "description": "Every interactive cluster terminates after 30 idle minutes. Motivated by the IDLE_CLUSTER and NO_AUTO_TERMINATION waste rules.",
+            "name": "finops-auto-termination"
+        },
+        {
+            "definition": {
+                "cluster_type": {
+                    "type": "fixed",
+                    "value": "job"
+                },
+                "runtime_engine": {
+                    "type": "allowlist",
+                    "values": [
+                        "PHOTON",
+                        "STANDARD"
+                    ]
+                }
+            },
+            "description": "Scheduled workloads run on job compute, not all-purpose clusters. Motivated by the ALL_PURPOSE_FOR_SCHEDULED_JOB waste rule.",
+            "name": "finops-scheduled-jobs-on-job-compute"
+        },
+        {
+            "definition": {
+                "node_type_id": {
+                    "type": "allowlist",
+                    "values": [
+                        "Standard_DS3_v2",
+                        "Standard_DS4_v2",
+                        "Standard_E4s_v3",
+                        "Standard_E8s_v3"
+                    ]
+                },
+                "num_workers": {
+                    "type": "range",
+                    "value": 16
+                }
+            },
+            "description": "Worker node types are limited to a reviewed allowlist, so oversized or exotic nodes need an explicit exception. Motivated by the OVERSIZED_CLUSTER waste rule.",
+            "name": "finops-node-type-allowlist"
+        },
+        {
+            "definition": {
+                "runtime_engine": {
+                    "type": "fixed",
+                    "value": "PHOTON"
+                }
+            },
+            "description": "SQL workloads run with Photon enabled. Motivated by the PHOTON_DISABLED waste rule. Verify the impact per workload before enforcing; the estimate is to verify, not a promise.",
+            "name": "finops-photon-for-sql"
+        }
+    ]
+}
